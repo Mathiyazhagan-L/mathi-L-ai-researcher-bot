@@ -1,0 +1,17 @@
+.env
+.env.local
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.db
+*.sqlite
+*.sqlite3
+researchx.db
+temp_reports/
+.vercel/
+venv/
+.venv/
+env/
+node_modules/
+*.log

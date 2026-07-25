@@ -1,0 +1,27 @@
+name: Daily Weather Report
+
+on:
+  schedule:
+    - cron: '30 0 * * *'  # 6:00 AM IST = 00:30 UTC
+  workflow_dispatch:       # Allow manual trigger
+
+jobs:
+  send-weather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Send Weather Report
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DEFAULT_CITY: ${{ secrets.DEFAULT_CITY }}
+        run: python scripts/send_weather.py
