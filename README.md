@@ -75,10 +75,10 @@ pip install -r requirements.txt
 ### 2. Configure Environment (`.env`)
 Create a `.env` file in the project root:
 ```env
-DEFAULT_LLM_PROVIDER="gemini"
-GEMINI_API_KEY="your_gemini_api_key_here"
-TELEGRAM_BOT_TOKEN="8018845417:AAEY3Lfceh45Er64Rd9GI7LSu9HTVzuDXTk"
-TELEGRAM_CHAT_ID="8163561729"
+DEFAULT_LLM_PROVIDER="groq"
+GROQ_API_KEY="your_groq_api_key_here"
+TELEGRAM_BOT_TOKEN="your_telegram_bot_token_here"
+TELEGRAM_CHAT_ID="your_telegram_chat_id_here"
 ```
 
 ### 3. Run the Bot & Server
